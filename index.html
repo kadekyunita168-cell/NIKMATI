@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NIKMATI — kenali jajan dan minuman lokal Bali, bahan-bahannya, dan pilihan bijak untuk senyum sehat bersama KENYUM.">
+  <title>NIKMATI — Kenali Rasa, Rawat Senyum</title>
+  <style>
+    :root{
+      --blue:#087e9b; --deep:#07556b; --teal:#20b9ad; --mint:#dff7ec;
+      --green:#287b50; --lime:#a7d96b; --yellow:#ffd45c; --cream:#fffdf3;
+      --ink:#173b3b; --muted:#55736e; --white:#fff;
+      --shadow:0 16px 42px rgba(5,75,75,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .topline{height:7px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--lime),var(--yellow))}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,253,243,.94);backdrop-filter:blur(12px);border-bottom:1px solid #dceee4}
+    .nav{max-width:1160px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:1.55rem;font-weight:1000;letter-spacing:2px;color:var(--deep)}
+    .brand span{color:var(--teal)}
+    .navlinks{display:flex;gap:22px;align-items:center;font-size:.92rem;font-weight:750;color:var(--deep)}
+    .navlinks a:hover{color:var(--teal)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 20px;background:var(--yellow);color:#244b3d;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #e7b83e;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #e7b83e}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#07556b 0%,#078da0 48%,#25b9a8 100%);color:white}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%;width:420px;height:420px}
+    .hero:before{right:-120px;top:-190px}.hero:after{left:-230px;bottom:-300px;width:560px;height:560px}
+    .hero-inner{max-width:1160px;margin:auto;padding:76px 22px 82px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;position:relative;z-index:1}
+    .eyebrow{display:inline-block;padding:7px 13px;border:1px solid rgba(255,255,255,.45);border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    h1{font-size:clamp(3.4rem,8vw,6.5rem);line-height:.92;letter-spacing:-4px;margin:20px 0 12px;font-weight:1000}
+    h1 span{color:var(--yellow)}
+    .hero h2{font-size:1.45rem;margin:0 0 15px;color:#e3fff3}
+    .hero p{max-width:560px;color:#e3f8f2;font-size:1.06rem}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:27px}
+    .btn-light{background:white;color:var(--deep);box-shadow:0 6px 0 #b5e6dc}
+    .hero-art{min-height:340px;position:relative;display:grid;place-items:center}
+    .hero-art .sun{position:absolute;width:280px;height:280px;border-radius:50%;background:var(--yellow);opacity:.95;right:8%;top:5%}
+    .hero-art .plate{position:relative;width:min(340px,85vw);aspect-ratio:1;border-radius:50%;background:#fffdf1;border:13px solid #d7f4e8;box-shadow:0 22px 45px rgba(0,0,0,.22);display:grid;place-items:center;transform:rotate(-8deg)}
+    .food-emoji{font-size:clamp(7rem,15vw,11rem);filter:drop-shadow(0 12px 5px rgba(20,70,50,.12))}
+    .float-note{position:absolute;background:white;color:var(--deep);padding:12px 17px;border-radius:16px;box-shadow:var(--shadow);font-weight:900}
+    .note-a{left:0;bottom:45px;transform:rotate(-5deg)}.note-b{right:0;top:25px;transform:rotate(5deg)}
+    .motif{height:14px;background:repeating-linear-gradient(135deg,var(--yellow) 0 10px,var(--teal) 10px 20px,var(--green) 20px 30px,var(--blue) 30px 40px)}
+    section{padding:76px 22px}
+    .wrap{max-width:1160px;margin:auto}
+    .section-kicker{font-size:.78rem;font-weight:950;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+    h2.section-title{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;color:var(--deep);margin:9px 0 14px;letter-spacing:-1.4px}
+    .lead{max-width:720px;color:var(--muted);font-size:1.04rem}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+    .bali-card{background:var(--mint);padding:28px;border-radius:28px;border:1px solid #c6e9d7;position:relative;overflow:hidden}
+    .bali-card:after{content:"✿";position:absolute;font-size:9rem;right:5px;bottom:-45px;color:rgba(40,123,80,.12)}
+    .bali-card strong{color:var(--green)}
+    .pill-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .pill{padding:7px 12px;border-radius:99px;background:#fff;color:var(--green);font-size:.82rem;font-weight:800}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0}
+    .filter{border:1px solid #b8ddd0;background:white;color:var(--deep);border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--deep);color:white;border-color:var(--deep)}
+    .food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .food-card{background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #e2eee7;transition:.2s}
+    .food-card:hover{transform:translateY(-5px)}
+    .food-img{height:205px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#c8f0df,#e7f7a9)}
+    .food-img img{width:100%;height:100%;object-fit:cover}
+    .food-img .emoji{font-size:6rem;filter:drop-shadow(0 8px 5px #548b6850)}
+    .food-img .tag{position:absolute;top:14px;left:14px;background:var(--yellow);color:#4c542c;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:900}
+    .food-body{padding:20px}
+    .food-body h3{margin:0 0 4px;color:var(--deep);font-size:1.25rem}
+    .food-body p{margin:0;color:var(--muted);font-size:.92rem}
+    .ingredients{margin-top:15px;padding-top:13px;border-top:1px dashed #c8ddd2}
+    .ingredients b{font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+    .ingredients p{margin-top:5px;font-size:.88rem}
+    .tip{margin-top:13px;background:#eff9ed;border-radius:13px;padding:11px 12px;color:#315d42;font-size:.84rem}
+    .tip b{color:var(--green)}
+    .campaign{background:linear-gradient(135deg,#e4f8ed,#e0f7f6);position:relative;overflow:hidden}
+    .campaign-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center}
+    .kenyum-logo{background:var(--deep);color:white;border-radius:28px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .kenyum-logo:after{content:"";position:absolute;width:190px;height:190px;border:20px solid rgba(255,255,255,.08);border-radius:50%;right:-70px;bottom:-80px}
+    .kenyum-logo .big{font-size:3.4rem;line-height:1;font-weight:1000;letter-spacing:3px;color:var(--yellow)}
+    .kenyum-logo p{color:#e2fff2}
+    .steps{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .step{background:white;border-radius:18px;padding:17px;border:1px solid #d0eadc}
+    .step b{display:block;color:var(--green);font-size:1.05rem}
+    .step span{font-size:.88rem;color:var(--muted)}
+    .myth-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+    .myth{padding:20px;border-radius:18px;background:white;border:1px solid #e0eee6}
+    .myth .label{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;font-weight:950;color:#b07b13}
+    .myth h3{margin:6px 0;color:var(--deep);font-size:1.05rem}
+    .myth p{margin:0;color:var(--muted);font-size:.9rem}
+    .callout{background:var(--yellow);padding:26px;border-radius:22px;color:#36533d;margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .callout h3{margin:0;font-size:1.35rem}
+    .quiz{background:#07556b;color:white}
+    .quiz .section-kicker{color:var(--yellow)}.quiz h2.section-title{color:white}.quiz .lead{color:#d6f3ea}
+    .quiz-box{background:white;color:var(--ink);padding:25px;border-radius:22px;max-width:720px;margin-top:25px;box-shadow:var(--shadow)}
+    .quiz-box h3{margin-top:0;color:var(--deep)}
+    .answers{display:grid;gap:10px}
+    .answer{border:1px solid #cde4d7;border-radius:13px;background:#f8fffa;padding:12px 15px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+    .answer:hover{border-color:var(--teal);background:#eafaf4}
+    #feedback{font-weight:800;margin-top:14px;min-height:26px}
+    footer{background:#063f51;color:#d9f4e9;padding:36px 22px}
+    .footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+    footer strong{font-size:1.4rem;color:var(--yellow);letter-spacing:2px}
+    footer p{margin:5px 0;font-size:.88rem}
+    .disclaimer{font-size:.78rem;color:#b8d9d0;max-width:550px}
+    @media(max-width:850px){.hero-inner,.intro-grid,.campaign-grid{grid-template-columns:1fr}.hero-inner{padding-top:55px}.hero-art{min-height:300px}.food-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.nav{padding:12px 16px}.navlinks{gap:10px;font-size:.78rem}.navlinks a:nth-child(2){display:none}.nav-cta{padding:9px 12px;font-size:.8rem}.hero-inner{padding:48px 20px 62px}h1{letter-spacing:-2px}.food-grid,.myth-grid,.steps{grid-template-columns:1fr}section{padding:58px 18px}.food-img{height:190px}.callout{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home">NIK<span>MATI</span></a>
+      <div class="navlinks">
+        <a href="#cerita">Cerita</a><a href="#jelajah">Jelajah Jajan</a><a href="#kenyum">KENYUM</a>
+      </div>
+      <a class="nav-cta" href="#jelajah">Mulai Jelajah ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Rasa lokal • Pilihan bijak • Senyum sehat</span>
+          <h1>NIK<span>MATI</span></h1>
+          <h2>Kenali rasa Bali, rawat senyummu!</h2>
+          <p>Jajanan tradisional punya cerita, bahan, dan cita rasa yang beragam. Yuk, kenali pilihan jajan dan minuman lokal Bali, pahami ingredients-nya, lalu nikmati dengan bijak bersama kampanye KENYUM.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#jelajah">Jelajahi kuliner Bali</a>
+            <a class="btn btn-light" href="#kenyum">Kenali KENYUM</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi makanan tradisional Bali">
+          <div class="sun"></div>
+          <div class="plate"><div class="food-emoji">🍡🥥</div></div>
+          <div class="float-note note-a">🌿 Bahan lokal</div>
+          <div class="float-note note-b">💛 Rasa penuh cerita</div>
+        </div>
+      </div>
+    </section>
+    <div class="motif"></div>
+
+    <section id="cerita">
+      <div class="wrap intro-grid">
+        <div>
+          <div class="section-kicker">Dari Bali untuk generasi kini</div>
+          <h2 class="section-title">Kuliner lokal, kenali sebelum menikmati.</h2>
+          <p class="lead">NIKMATI adalah ruang edukasi yang mengajak remaja mengenal jajan dan minuman khas Bali melalui bahan penyusun (ingredients), cara penyajian, serta tips memilih dengan lebih sadar.</p>
+          <p class="lead">Tidak semua makanan tradisional otomatis rendah gula atau selalu sehat. Porsi, frekuensi, kebersihan, dan bahan tambahan tetap perlu diperhatikan.</p>
+        </div>
+        <div class="bali-card">
+          <h3>🌺 Kenapa memilih pangan lokal?</h3>
+          <p>Dengan mengenal pangan lokal, kita ikut menghargai kekayaan budaya Bali sekaligus belajar membuat pilihan makan yang lebih beragam.</p>
+          <div class="pill-row"><span class="pill">Pangan lokal</span><span class="pill">Kenali bahan</span><span class="pill">Porsi bijak</span><span class="pill">Senyum sehat</span></div>
+          <p><strong>Ingat:</strong> makanan yang mengandung gula tetap dapat dinikmati sesekali dalam porsi wajar, disertai kebiasaan menjaga kesehatan gigi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jelajah" style="background:#f0faf3">
+      <div class="wrap">
+        <div class="section-kicker">Jelajah rasa</div>
+        <h2 class="section-title">Jajan & minuman khas Bali</h2>
+        <p class="lead">Pilih kategori untuk mengenal bahan-bahan yang umum digunakan. Resep tiap keluarga atau penjual dapat berbeda.</p>
+        <div class="filters" role="group" aria-label="Filter kuliner">
+          <button class="filter active" data-filter="all">Semua</button>
+          <button class="filter" data-filter="jajan">Jajan</button>
+          <button class="filter" data-filter="minuman">Minuman</button>
+          <button class="filter" data-filter="buah">Buah & segar</button>
+        </div>
+        <div class="food-grid">
+          <article class="food-card" data-category="jajan">
+            <div class="food-img"><span class="tag">JAJAN</span><div class="emoji">🍡</div></div>
+            <div class="food-body"><h3>Laklak</h3><p>Kue tradisional mungil dengan tekstur lembut.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Tepung beras, santan atau air, sedikit garam, daun suji/pandan sebagai pewarna alami, kelapa parut, dan kinca gula merah.</p></div>
+              <div class="tip"><b>Kenali:</b> kinca memberi rasa manis. Nikmati secukupnya dan perhatikan tambahan gula.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="jajan">
+            <div class="food-img"><span class="tag">JAJAN</span><div class="emoji">🥥</div></div>
+            <div class="food-body"><h3>Jaje Bantal</h3><p>Jajanan berbahan ketan yang dibungkus janur.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Beras ketan, kelapa parut, kacang merah atau pisang (tergantung varian), sedikit garam, dan daun janur untuk membungkus.</p></div>
+              <div class="tip"><b>Kenali:</b> ketan merupakan sumber karbohidrat. Padukan dengan makanan beragam agar asupan lebih seimbang.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="jajan">
+            <div class="food-img"><span class="tag">JAJAN</span><div class="emoji">🍌</div></div>
+            <div class="food-body"><h3>Pisang Rai</h3><p>Pisang berbalut adonan tepung dan kelapa.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Pisang, tepung beras, air, sedikit garam, kelapa parut, dan kadang taburan gula.</p></div>
+              <div class="tip"><b>Kenali:</b> pisang memberi rasa manis alami. Cek apakah ada gula tambahan pada penyajiannya.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="minuman">
+            <div class="food-img"><span class="tag">MINUMAN</span><div class="emoji">🥤</div></div>
+            <div class="food-body"><h3>Loloh Cemcem</h3><p>Minuman tradisional Bali dengan warna hijau khas.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Daun cemcem, air, asam jawa, gula aren atau gula pasir, dan sedikit garam. Komposisi dapat berbeda.</p></div>
+              <div class="tip"><b>Kenali:</b> tanyakan kadar gula dan pilih versi tidak terlalu manis bila tersedia.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="minuman">
+            <div class="food-img"><span class="tag">MINUMAN</span><div class="emoji">🌿</div></div>
+            <div class="food-body"><h3>Es Daluman</h3><p>Minuman segar dengan cincau hijau tradisional.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Daun daluman (cincau hijau), air, santan, es, dan sirup atau larutan gula merah.</p></div>
+              <div class="tip"><b>Kenali:</b> rasa manis biasanya berasal dari sirup atau gula merah. Atur takaran sesuai kebutuhan.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="buah">
+            <div class="food-img"><span class="tag">BUAH & SEGAR</span><div class="emoji">🍍</div></div>
+            <div class="food-body"><h3>Rujak Kuah Pindang</h3><p>Buah segar dengan kuah berbumbu khas Bali.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Mangga muda, bengkuang, nanas, kedondong atau buah musiman, kuah pindang, cabai, dan garam.</p></div>
+              <div class="tip"><b>Kenali:</b> buah memberi serat. Perhatikan kebersihan buah dan alat penyajian serta sesuaikan tingkat pedas.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="jajan">
+            <div class="food-img"><span class="tag">JAJAN</span><div class="emoji">🥬</div></div>
+            <div class="food-body"><h3>Tipat Cantok</h3><p>Ketupat dan sayuran dengan bumbu kacang.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Tipat/ketupat, kangkung, tauge, kacang panjang, kacang tanah, bawang putih, cabai, jeruk limau, dan sedikit garam.</p></div>
+              <div class="tip"><b>Kenali:</b> ada sayuran dan sumber energi. Pilih bumbu secukupnya dan pastikan bahan diolah bersih.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="buah">
+            <div class="food-img"><span class="tag">BUAH & SEGAR</span><div class="emoji">🍉</div></div>
+            <div class="food-body"><h3>Buah potong lokal</h3><p>Pilihan sederhana dari hasil kebun tropis Bali.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Semangka, pepaya, melon, jambu, pisang, atau buah lokal sesuai musim. Sajikan tanpa tambahan pemanis bila memungkinkan.</p></div>
+              <div class="tip"><b>Kenali:</b> utamakan buah utuh yang dicuci bersih. Buah juga mengandung gula alami, jadi tetap nikmati dalam porsi wajar.</div>
+            </div>
+          </article>
+          <article class="food-card" data-category="minuman">
+            <div class="food-img"><span class="tag">MINUMAN</span><div class="emoji">💧</div></div>
+            <div class="food-body"><h3>Air kelapa</h3><p>Minuman segar yang mudah ditemukan di daerah tropis.</p>
+              <div class="ingredients"><b>Ingredients umum</b><p>Air kelapa muda segar. Dapat disajikan langsung tanpa sirup atau gula tambahan.</p></div>
+              <div class="tip"><b>Kenali:</b> pilih air kelapa tanpa tambahan pemanis. Air putih tetap menjadi pilihan utama untuk hidrasi sehari-hari.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="campaign" id="kenyum">
+      <div class="wrap campaign-grid">
+        <div class="kenyum-logo">
+          <div class="big">KENYUM</div>
+          <h2 style="margin:10px 0 0;color:white">Karies lenyap dengan SENYUM</h2>
+          <p>Kampanye edukasi remaja yang menggabungkan pengetahuan kesehatan gigi, kebiasaan sehari-hari, dan kearifan lokal Bali.</p>
+          <div style="font-size:2.4rem;margin-top:15px">😁🌺🦷</div>
+        </div>
+        <div>
+          <div class="section-kicker">Kampanye KENYUM</div>
+          <h2 class="section-title">Makan dengan sadar, senyum lebih terjaga.</h2>
+          <p class="lead">Makanan dan minuman manis yang sering dikonsumsi dapat meningkatkan risiko karies. Bukan berarti remaja harus takut mencoba kuliner, tetapi perlu memahami frekuensi konsumsi gula dan merawat gigi secara konsisten.</p>
+          <div class="steps">
+            <div class="step"><b>01 · Kenali bahan</b><span>Baca ingredients dan cari tahu sumber gula tambahan.</span></div>
+            <div class="step"><b>02 · Pilih dengan bijak</b><span>Utamakan air putih dan variasi pangan lokal.</span></div>
+            <div class="step"><b>03 · Rawat gigi</b><span>Sikat gigi 2 kali sehari dengan pasta gigi berfluorida.</span></div>
+            <div class="step"><b>04 · Periksa rutin</b><span>Kunjungi dokter gigi secara berkala dan konsultasikan keluhan.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="myth-grid">
+          <div class="myth"><div class="label">Fakta penting</div><h3>Frekuensi paparan gula juga berpengaruh.</h3><p>Sering menyeruput minuman manis atau ngemil manis sepanjang hari dapat memperpanjang paparan gula pada gigi.</p></div>
+          <div class="myth"><div class="label">Kebiasaan baik</div><h3>Sikat gigi pagi dan malam.</h3><p>Sikat gigi dua kali sehari, terutama sebelum tidur, menggunakan pasta gigi berfluorida.</p></div>
+        </div>
+        <div class="callout"><div><h3>Rasa Bali boleh, senyum sehat jangan lupa!</h3><div>Kenali bahan, nikmati secukupnya, dan jaga kebersihan gigi.</div></div><a class="btn" href="#quiz">Coba kuis singkat ↗</a></div>
+      </div>
+    </section>
+
+    <section class="quiz" id="quiz">
+      <div class="wrap">
+        <div class="section-kicker">Uji pengetahuanmu</div>
+        <h2 class="section-title">Seberapa kenal kamu dengan pilihan bijak?</h2>
+        <p class="lead">Jawab satu pertanyaan singkat tentang kebiasaan menjaga kesehatan gigi.</p>
+        <div class="quiz-box">
+          <h3>Mana kebiasaan yang paling dianjurkan untuk membantu mencegah karies?</h3>
+          <div class="answers">
+            <button class="answer" data-correct="false">A. Menyeruput minuman manis sedikit demi sedikit sepanjang hari</button>
+            <button class="answer" data-correct="true">B. Menyikat gigi dua kali sehari dengan pasta gigi berfluorida</button>
+            <button class="answer" data-correct="false">C. Mengganti air putih dengan minuman berperisa</button>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>NIKMATI × KENYUM</strong><p>Kenali rasa lokal. Rawat senyum. Bangga budaya Bali.</p></div>
+      <p class="disclaimer">Materi ini bersifat edukasi umum. Ingredients merupakan bahan yang lazim digunakan dan dapat berbeda menurut resep atau penjual. Klaim “sehat” tidak berlaku otomatis untuk semua varian; perhatikan porsi, kebersihan, dan gula tambahan.</p>
+    </div>
+  </footer>
+  <script>
+    const filterButtons = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.food-card');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      cards.forEach(card => card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none');
+    });
+    document.querySelectorAll('.answer').forEach(button => button.addEventListener('click', () => {
+      const feedback = document.getElementById('feedback');
+      if (button.dataset.correct === 'true') {
+        feedback.textContent = 'Betul! Fluorida membantu memperkuat enamel gigi. Terus jaga kebiasaan baikmu! 🌟';
+        feedback.style.color = '#287b50';
+      } else {
+        feedback.textContent = 'Belum tepat. Coba ingat kembali kebiasaan menyikat gigi dan peran pasta gigi berfluorida, ya.';
+        feedback.style.color = '#a35b20';
+      }
+    }));
+  </script>
+</body>
+</html>
